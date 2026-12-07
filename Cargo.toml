@@ -20,6 +20,11 @@ categories = ["multimedia::images", "command-line-utilities"]
 # No dependencies, on purpose. Everything here is byte layout and lookup
 # tables, so a dependency would buy nothing and cost build time, binary size
 # and a supply chain.
+#
+# That includes the allocator. Tried mimalloc 0.1.48 as the global allocator
+# on 2026-12-07 (hyperfine, M3 Max): no measurable change on 221 SOOC
+# files (12.0 vs 11.7 ms, noise 2 ms), 15% slower on one file (3.8 vs 4.4 ms),
+# and 60% more peak memory. Two thirds of a directory run is kernel time.
 [dependencies]
 
 [profile.release]
